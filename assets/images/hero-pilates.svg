@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 620" width="480" height="620">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8F8F7"/>
+      <stop offset="100%" style="stop-color:#C8EFEC"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8C5A0"/>
+      <stop offset="100%" style="stop-color:#D4A574"/>
+    </linearGradient>
+    <linearGradient id="clothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F5F5"/>
+      <stop offset="100%" style="stop-color:#E0E0E0"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D0EAE8"/>
+      <stop offset="100%" style="stop-color:#B8E0DD"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.15"/>
+    </filter>
+    <clipPath id="imgClip">
+      <rect x="20" y="20" width="440" height="580" rx="40"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect x="20" y="20" width="440" height="580" rx="40" fill="url(#bgGrad)" filter="url(#shadow)"/>
+
+  <!-- Mandala decorativa fundo -->
+  <g opacity="0.08" transform="translate(380,80)">
+    <circle cx="0" cy="0" r="90" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#1E3A5F" stroke-width="1"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#1E3A5F" stroke-width="1"/>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#1E3A5F" stroke-width="1"/>
+    <line x1="-90" y1="0" x2="90" y2="0" stroke="#1E3A5F" stroke-width="0.8"/>
+    <line x1="0" y1="-90" x2="0" y2="90" stroke="#1E3A5F" stroke-width="0.8"/>
+    <line x1="-63" y1="-63" x2="63" y2="63" stroke="#1E3A5F" stroke-width="0.8"/>
+    <line x1="63" y1="-63" x2="-63" y2="63" stroke="#1E3A5F" stroke-width="0.8"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(45)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(90)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(135)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(225)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(270)"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="20" fill="#1E3A5F" opacity="0.5" transform="rotate(315)"/>
+  </g>
+
+  <!-- Mandala pequena esquerda -->
+  <g opacity="0.06" transform="translate(60,520)">
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#2BBFB3" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2BBFB3" stroke-width="1"/>
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#2BBFB3" stroke-width="1"/>
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#2BBFB3" stroke-width="0.8"/>
+    <line x1="0" y1="-60" x2="0" y2="60" stroke="#2BBFB3" stroke-width="0.8"/>
+    <line x1="-42" y1="-42" x2="42" y2="42" stroke="#2BBFB3" stroke-width="0.8"/>
+    <line x1="42" y1="-42" x2="-42" y2="42" stroke="#2BBFB3" stroke-width="0.8"/>
+  </g>
+
+  <g clip-path="url(#imgClip)">
+    <!-- Piso / Mat de Pilates -->
+    <rect x="40" y="480" width="400" height="120" fill="url(#floorGrad)" rx="4"/>
+    <rect x="80" y="475" width="320" height="20" rx="10" fill="#2BBFB3" opacity="0.4"/>
+
+    <!-- Sombra da figura -->
+    <ellipse cx="240" cy="490" rx="110" ry="16" fill="#1E3A5F" opacity="0.12"/>
+
+    <!-- === FIGURA: Mulher em posição de Pilates (Child's pose adaptada / Swan) === -->
+    <!-- Pernas dobradas / joelhos no chão -->
+    <!-- Coxa direita -->
+    <ellipse cx="200" cy="450" rx="55" ry="28" fill="url(#clothGrad)" transform="rotate(-30 200 450)"/>
+    <!-- Coxa esquerda -->
+    <ellipse cx="280" cy="450" rx="55" ry="28" fill="url(#clothGrad)" transform="rotate(30 280 450)"/>
+    <!-- Pernas (panturrilha) -->
+    <path d="M 155 460 Q 130 490 120 490 Q 160 495 185 475 Z" fill="url(#skinGrad)"/>
+    <path d="M 325 460 Q 350 490 360 490 Q 320 495 295 475 Z" fill="url(#skinGrad)"/>
+
+    <!-- Torso (roupa branca) -->
+    <path d="M 175 320 Q 170 380 175 430 Q 200 455 240 458 Q 280 455 305 430 Q 310 380 305 320 Q 280 300 240 298 Q 200 300 175 320 Z" fill="url(#clothGrad)"/>
+    <!-- Detalhes roupa - linha central -->
+    <path d="M 240 305 L 240 450" stroke="#D0D0D0" stroke-width="1.5" fill="none"/>
+    <!-- Gola -->
+    <path d="M 210 310 Q 240 295 270 310" stroke="#C0C0C0" stroke-width="2" fill="none"/>
+
+    <!-- Braços -->
+    <!-- Braço direito estendido para trás (pose de swan/cobra) -->
+    <path d="M 295 335 Q 340 310 370 290 Q 385 280 395 275" stroke="url(#skinGrad)" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <path d="M 295 335 Q 340 310 370 290 Q 385 280 395 275" stroke="#E8C5A0" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <!-- Mão direita -->
+    <ellipse cx="398" cy="273" rx="14" ry="10" fill="url(#skinGrad)" transform="rotate(-20 398 273)"/>
+
+    <!-- Braço esquerdo -->
+    <path d="M 185 340 Q 150 325 125 315 Q 110 308 102 305" stroke="#E8C5A0" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <!-- Mão esquerda -->
+    <ellipse cx="100" cy="303" rx="14" ry="10" fill="url(#skinGrad)" transform="rotate(15 100 303)"/>
+
+    <!-- Pescoço -->
+    <rect x="228" y="272" width="24" height="42" rx="12" fill="url(#skinGrad)"/>
+
+    <!-- Cabeça -->
+    <ellipse cx="240" cy="248" rx="48" ry="52" fill="url(#skinGrad)"/>
+    <!-- Cabelo longo (bun ou solto) -->
+    <path d="M 192 230 Q 188 180 210 158 Q 240 140 270 158 Q 295 178 295 215 Q 290 240 280 250 Q 260 230 250 200 Q 245 185 240 195 Q 235 185 230 200 Q 220 230 200 250 Z" fill="#3D2B1F"/>
+    <!-- Coque / bun -->
+    <circle cx="258" cy="165" r="22" fill="#3D2B1F"/>
+    <path d="M 250 150 Q 275 140 285 158" stroke="#4D3B2F" stroke-width="3" fill="none"/>
+
+    <!-- Feições sutis -->
+    <!-- Sobrancelha -->
+    <path d="M 220 238 Q 230 233 242 236" stroke="#5D4030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M 248 236 Q 255 233 265 237" stroke="#5D4030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Olhos -->
+    <ellipse cx="228" cy="245" rx="7" ry="5" fill="#3D2B1F"/>
+    <ellipse cx="255" cy="245" rx="7" ry="5" fill="#3D2B1F"/>
+    <circle cx="226" cy="244" r="2" fill="white"/>
+    <circle cx="253" cy="244" r="2" fill="white"/>
+    <!-- Nariz -->
+    <path d="M 240 252 Q 236 262 238 265 Q 244 268 246 265 Q 248 262 244 252" stroke="#C09070" stroke-width="1.5" fill="none"/>
+    <!-- Boca (sorriso suave) -->
+    <path d="M 228 274 Q 240 282 252 274" stroke="#C08060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Teal accent stripe na roupa -->
+    <rect x="175" y="390" width="130" height="8" rx="4" fill="#2BBFB3" opacity="0.4"/>
+  </g>
+
+  <!-- Borda decorativa teal -->
+  <rect x="20" y="20" width="440" height="580" rx="40" fill="none" stroke="#2BBFB3" stroke-width="2" opacity="0.3"/>
+</svg>

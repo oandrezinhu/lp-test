@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilates Studio | Descubra o Poder Transformador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER FIXO
+  ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="header__inner container">
+
+      <a class="header__brand" href="#hero" aria-label="Pilates Studio">
+        <div class="header__brand-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            <path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4z"/>
+            <path d="M12 6V2M12 22v-4M6 12H2M22 12h-4"/>
+          </svg>
+        </div>
+        <span>Pilates Studio</span>
+      </a>
+
+      <div class="header__controls">
+
+        <!-- Switch de idioma -->
+        <div class="lang-switcher" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn lang-btn--active" data-lang="pt" aria-pressed="true">
+            <span class="lang-btn__flag" aria-hidden="true">🇧🇷</span>
+            <span class="lang-btn__code">PT</span>
+          </button>
+          <span class="lang-divider" aria-hidden="true"></span>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">
+            <span class="lang-btn__flag" aria-hidden="true">🇺🇸</span>
+            <span class="lang-btn__code">EN</span>
+          </button>
+        </div>
+
+        <!-- Separador visual -->
+        <div class="header__sep" aria-hidden="true"></div>
+
+        <!-- Switch de tema -->
+        <nav class="theme-switcher" aria-label="Selecionar tema de cores">
+          <span class="theme-switcher__label" data-i18n="header.themeLabel">Tema</span>
+          <button class="theme-btn theme-btn--pink"   data-theme="pink"   aria-pressed="false" data-i18n="theme.pink">Rosa</button>
+          <button class="theme-btn theme-btn--yellow" data-theme="yellow" aria-pressed="false" data-i18n="theme.yellow">Amarelo</button>
+          <button class="theme-btn theme-btn--purple" data-theme="purple" aria-pressed="false" data-i18n="theme.purple">Roxo</button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__mandala hero__mandala--left" aria-hidden="true"></div>
+    <div class="hero__mandala hero__mandala--right" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+      <div class="hero__content" data-animate="fade-up">
+
+        <h1 class="hero__title" data-i18n-html="hero.title">
+          Descubra o poder<br />
+          <span class="hero__title--accent">transformador</span> do<br />
+          Pilates
+        </h1>
+
+        <p class="hero__subtitle" data-i18n-html="hero.subtitle">
+          Agende a sua <strong class="hero__highlight">aula experimental gratuita</strong> agora mesmo!
+        </p>
+
+        <button class="btn btn--primary btn--cta open-modal" data-modal="lead">
+          <span data-i18n="hero.cta">Comece sua aula hoje</span>
+          <span class="btn__icon" aria-hidden="true">&#8599;</span>
+        </button>
+      </div>
+
+      <div class="hero__image-wrap" data-animate="fade-left">
+        <div class="hero__image-bg"></div>
+        <img
+          src="assets/images/hero-pilates.svg"
+          data-i18n-alt="hero.imageAlt"
+          alt="Mulher praticando Pilates em posição elegante"
+          class="hero__image"
+          loading="eager"
+          onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80&fit=crop'"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       JOURNEY SECTION
+  ============================================================ -->
+  <section class="journey" id="jornada">
+    <div class="container">
+      <h2 class="section-title" data-animate="fade-up" data-i18n="journey.title">
+        Sua Jornada de Transformação com o Pilates
+      </h2>
+
+      <div class="journey__cards">
+
+        <div class="journey__card" data-animate="fade-up" data-delay="0">
+          <div class="journey__card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="journey__card-title" data-i18n="journey.card1.title">Agendamento de Aula Experimental</h3>
+          <p class="journey__card-text" data-i18n="journey.card1.text">Reserve sua vaga para a experiência que pode transformar seu corpo.</p>
+        </div>
+
+        <div class="journey__card" data-animate="fade-up" data-delay="100">
+          <div class="journey__card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h3 class="journey__card-title" data-i18n="journey.card2.title">Anamnese Personalizada</h3>
+          <p class="journey__card-text" data-i18n="journey.card2.text">Conhecemos você, suas necessidades e seus objetivos.</p>
+        </div>
+
+        <div class="journey__card journey__card--featured" data-animate="fade-up" data-delay="200">
+          <div class="journey__card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="journey__card-title" data-i18n="journey.card3.title">Plano Sob Medida</h3>
+          <p class="journey__card-text" data-i18n-html="journey.card3.text">Desenvolvemos um plano personalizado para atender as suas metas.<br /><em>(Escolha o melhor formato para você: Aulas Individual ou Aulas Coletivas com no máximo 3 pessoas.)</em></p>
+        </div>
+
+        <div class="journey__card" data-animate="fade-up" data-delay="300">
+          <div class="journey__card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="journey__card-title" data-i18n="journey.card4.title">Acompanhamento Constante</h3>
+          <p class="journey__card-text" data-i18n="journey.card4.text">Estamos com você a cada passo do caminho, ajustando e otimizando para atingir seus resultados.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Full-width dark CTA banner -->
+    <div class="journey__cta-section" data-animate="fade-up">
+      <button class="btn btn--primary btn--cta open-modal" data-modal="lead">
+        <span data-i18n="journey.cta">Agende sua aula experimental</span>
+        <span class="btn__icon" aria-hidden="true">&#8599;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAIN POINTS SECTION
+  ============================================================ -->
+  <section class="pain" id="beneficios">
+    <div class="container pain__inner">
+
+      <div class="pain__image-wrap" data-animate="fade-right">
+        <div class="pain__image-bg"></div>
+        <img
+          src="assets/images/pain-pilates.svg"
+          data-i18n-alt="pain.imageAlt"
+          alt="Mulher praticando Pilates no reformer"
+          class="pain__image"
+          loading="lazy"
+          onerror="this.src='https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80&fit=crop'"
+        />
+      </div>
+
+      <div class="pain__content" data-animate="fade-left">
+        <h2 class="pain__title" data-i18n="pain.title">
+          Se você trabalha o dia inteiro sentado, é um atleta ou sofre com dores musculares, o Pilates pode ser a solução de todas essas dores:
+        </h2>
+
+        <ul class="pain__list">
+          <li class="pain__item" data-animate="fade-up" data-delay="0"   data-i18n="pain.item1">Dores nas Costas</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="60"  data-i18n="pain.item2">Problemas de Postura</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="120" data-i18n="pain.item3">Lesões e Recuperação</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="180" data-i18n="pain.item4">Mobilidade Limitada</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="240" data-i18n="pain.item5">Falta de condicionamento Físico</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="300" data-i18n="pain.item6">Stress e Tensão</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="360" data-i18n="pain.item7">Saúde Mental</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="420" data-i18n="pain.item8">Melhorias da qualidade de vida</li>
+          <li class="pain__item" data-animate="fade-up" data-delay="480" data-i18n="pain.item9">Prevenção de Lesões</li>
+        </ul>
+
+        <button class="btn btn--primary btn--cta open-modal" data-modal="lead">
+          <span data-i18n="pain.cta">Experimente o Pilates agora</span>
+          <span class="btn__icon" aria-hidden="true">&#8599;</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MODAL DE LEAD
+  ============================================================ -->
+  <div class="modal-overlay" id="modal-lead" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <button class="modal__close" id="modal-close" data-i18n-aria="modal.close" aria-label="Fechar modal">&times;</button>
+
+      <div class="modal__header">
+        <div class="modal__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h2 class="modal__title" id="modal-title" data-i18n="modal.title">Agende sua Aula Experimental Gratuita</h2>
+        <p class="modal__subtitle" data-i18n="modal.subtitle">Preencha os dados abaixo e entraremos em contato para confirmar sua aula!</p>
+      </div>
+
+      <form class="modal__form" id="lead-form" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="field-name">
+            <span data-i18n="modal.name.label">Nome completo</span>
+            <span class="form-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="text"
+            id="field-name"
+            name="name"
+            placeholder="Ex: Maria da Silva"
+            data-i18n-placeholder="modal.name.placeholder"
+            autocomplete="name"
+            required
+          />
+          <span class="form-error" id="error-name"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="field-email">
+            <span data-i18n="modal.email.label">E-mail</span>
+            <span class="form-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="email"
+            id="field-email"
+            name="email"
+            placeholder="Ex: maria@email.com"
+            data-i18n-placeholder="modal.email.placeholder"
+            autocomplete="email"
+            required
+          />
+          <span class="form-error" id="error-email"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="field-phone">
+            <span data-i18n="modal.phone.label">Telefone / WhatsApp</span>
+            <span class="form-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="tel"
+            id="field-phone"
+            name="phone"
+            placeholder="(11) 99999-9999"
+            data-i18n-placeholder="modal.phone.placeholder"
+            autocomplete="tel"
+            maxlength="15"
+            required
+          />
+          <span class="form-error" id="error-phone"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full" data-i18n="modal.submit">
+          Quero minha aula gratuita!
+        </button>
+
+        <p class="modal__privacy">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="modal.privacy">Seus dados estão seguros. Não fazemos spam.</span>
+        </p>
+      </form>
+
+      <div class="modal__success" id="modal-success" hidden>
+        <div class="success__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 class="success__title" data-i18n="modal.success.title">Perfeito! Recebemos seu contato.</h3>
+        <p class="success__text" data-i18n="modal.success.text">Em breve entraremos em contato para confirmar sua aula experimental gratuita. Fique de olho no seu WhatsApp!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* =============================================================
+   MODAL.CSS
+   Lead capture modal — overlay, form, success state
+   ============================================================= */
+
+/* ----- Overlay ----- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 39, 66, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+/* ----- Modal box ----- */
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar inside modal */
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: var(--teal-light); border-radius: 4px; }
+
+/* ----- Close button ----- */
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--text-light);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  z-index: 1;
+}
+
+.modal__close:hover {
+  background: #f0e8e8;
+  color: #c0392b;
+  transform: rotate(90deg);
+}
+
+/* ----- Header ----- */
+.modal__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.modal__icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--teal-light) 0%, #c2efec 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal-dark);
+}
+
+.modal__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.modal__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.modal__subtitle {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ----- Form ----- */
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+}
+
+.form-required {
+  color: #e74c3c;
+  margin-left: 2px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--cream);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #9BAAB8;
+}
+
+.form-input:hover {
+  border-color: #B8D0D8;
+}
+
+.form-input:focus {
+  border-color: var(--teal);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(43, 191, 179, 0.15);
+}
+
+/* Error state */
+.form-input.is-invalid {
+  border-color: #e74c3c;
+  background: #fff8f7;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.form-error {
+  font-size: 0.8rem;
+  color: #e74c3c;
+  font-weight: 500;
+  min-height: 16px;
+  display: block;
+}
+
+/* ----- Privacy note ----- */
+.modal__privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: -4px;
+}
+
+.modal__privacy svg {
+  flex-shrink: 0;
+  color: var(--teal);
+}
+
+/* ----- Success state ----- */
+.modal__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 24px 0 8px;
+}
+
+.modal__success[hidden] {
+  display: none;
+}
+
+.success__icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  box-shadow: 0 8px 32px rgba(43, 191, 179, 0.4);
+}
+
+.success__icon svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 3;
+}
+
+.success__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.success__text {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 520px) {
+  .modal {
+    padding: 32px 20px;
+  }
+
+  .modal__title {
+    font-size: 1.25rem;
+  }
+}
