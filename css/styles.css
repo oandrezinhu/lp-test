@@ -13,12 +13,12 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
-  background-color: var(--cream);
-  line-height: 1.6;
+  font-family: 'Roboto', sans-serif;
+  color: var(--md-on-surface);
+  background-color: var(--md-surface);
+  line-height: 1.5;
   overflow-x: hidden;
-  padding-top: 64px; /* altura do header fixo */
+  padding-top: 64px;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
@@ -38,31 +38,111 @@ button {
 }
 
 /* =============================================================
-   DESIGN TOKENS
+   MATERIAL 3 — DESIGN TOKENS
    ============================================================= */
 :root {
-  --teal:        #2BBFB3;
-  --teal-dark:   #1A9B90;
-  --teal-light:  #E8F8F7;
-  --navy:        #1E3A5F;
-  --navy-dark:   #122742;
-  --cream:       #F8F5F0;
-  --cream-dark:  #EDE9E2;
-  --text:        #1A2B3C;
-  --text-light:  #4A6070;
-  --white:       #FFFFFF;
-  --shadow-sm:   0 2px 8px rgba(27, 62, 95, 0.08);
-  --shadow-md:   0 8px 32px rgba(27, 62, 95, 0.14);
-  --shadow-lg:   0 16px 56px rgba(27, 62, 95, 0.18);
-  --radius-sm:   8px;
-  --radius-md:   16px;
-  --radius-lg:   24px;
-  --radius-xl:   40px;
+  /* ── Color Roles · Light Scheme · Teal source ──────────── */
+  --md-primary:                   #2BBFB3;
+  --md-on-primary:                #FFFFFF;
+  --md-primary-container:         #E8F8F7;
+  --md-on-primary-container:      #003735;
+  --md-secondary:                 #4A6070;
+  --md-on-secondary:              #FFFFFF;
+  --md-secondary-container:       #CCE8F0;
+  --md-on-secondary-container:    #061F2C;
+  --md-tertiary:                  #1E3A5F;
+  --md-on-tertiary:               #FFFFFF;
+  --md-tertiary-container:        #D3E4FF;
+  --md-on-tertiary-container:     #001C3A;
+  --md-error:                     #B3261E;
+  --md-on-error:                  #FFFFFF;
+  --md-error-container:           #F9DEDC;
+  --md-on-error-container:        #410E0B;
+  --md-background:                #F8F5F0;
+  --md-on-background:             #1A2B3C;
+  --md-surface:                   #F8F5F0;
+  --md-on-surface:                #1A2B3C;
+  --md-surface-variant:           #EDE9E2;
+  --md-on-surface-variant:        #4A6070;
+  --md-surface-container-lowest:  #FFFFFF;
+  --md-surface-container-low:     #F3F0EB;
+  --md-surface-container:         #EDE9E2;
+  --md-surface-container-high:    #E7E4DF;
+  --md-surface-container-highest: #E1DEDA;
+  --md-outline:                   #7A9BAB;
+  --md-outline-variant:           #C0CDD4;
+  --md-inverse-surface:           #1E3A5F;
+  --md-inverse-on-surface:        #F0EDE8;
+  --md-inverse-primary:           #74E8E0;
+  --md-scrim:                     rgba(18, 39, 66, 0.75);
+  --md-surface-tint:              var(--md-primary);
+
+  /* ── Elevation · 5 níveis ───────────────────────────────── */
+  --md-elevation-0: none;
+  --md-elevation-1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15);
+  --md-elevation-2: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15);
+  --md-elevation-3: 0 4px 8px 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.3);
+  --md-elevation-4: 0 6px 10px 4px rgba(0,0,0,.15), 0 2px 3px rgba(0,0,0,.3);
+  --md-elevation-5: 0 8px 12px 6px rgba(0,0,0,.15), 0 4px 4px rgba(0,0,0,.3);
+
+  /* Surface-tint overlays por nível (aplicados via background-image) */
+  --md-tint-1: rgba(43, 191, 179, 0.05);
+  --md-tint-2: rgba(43, 191, 179, 0.08);
+  --md-tint-3: rgba(43, 191, 179, 0.11);
+  --md-tint-4: rgba(43, 191, 179, 0.12);
+  --md-tint-5: rgba(43, 191, 179, 0.14);
+
+  /* ── Shape Scale ────────────────────────────────────────── */
+  --md-shape-none:         0px;
+  --md-shape-extra-small:  4px;
+  --md-shape-small:        8px;
+  --md-shape-medium:       12px;
+  --md-shape-large:        16px;
+  --md-shape-extra-large:  28px;
+  --md-shape-full:         9999px;
+
+  /* ── Type Scale · Roboto ────────────────────────────────── */
+  --md-display-large-size:    57px;  --md-display-large-line:    64px;
+  --md-display-medium-size:   45px;  --md-display-medium-line:   52px;
+  --md-display-small-size:    36px;  --md-display-small-line:    44px;
+  --md-headline-large-size:   32px;  --md-headline-large-line:   40px;
+  --md-headline-medium-size:  28px;  --md-headline-medium-line:  36px;
+  --md-headline-small-size:   24px;  --md-headline-small-line:   32px;
+  --md-title-large-size:      22px;  --md-title-large-line:      28px;
+  --md-title-medium-size:     16px;  --md-title-medium-line:     24px;  --md-title-medium-weight: 500;
+  --md-title-small-size:      14px;  --md-title-small-line:      20px;  --md-title-small-weight:  500;
+  --md-body-large-size:       16px;  --md-body-large-line:       24px;
+  --md-body-medium-size:      14px;  --md-body-medium-line:      20px;
+  --md-body-small-size:       12px;  --md-body-small-line:       16px;
+  --md-label-large-size:      14px;  --md-label-large-line:      20px;
+  --md-label-large-weight:    500;   --md-label-large-tracking:  0.1px;
+  --md-label-medium-size:     12px;  --md-label-medium-line:     16px;
+  --md-label-small-size:      11px;  --md-label-small-line:      16px;
+
+  /* ── Aliases de compatibilidade (mantém código existente) ── */
+  --teal:       var(--md-primary);
+  --teal-dark:  #1A9B90;
+  --teal-light: var(--md-primary-container);
+  --navy:       var(--md-tertiary);
+  --navy-dark:  #122742;
+  --cream:      var(--md-surface);
+  --cream-dark: var(--md-surface-container);
+  --text:       var(--md-on-surface);
+  --text-light: var(--md-on-surface-variant);
+  --white:      var(--md-surface-container-lowest);
+
+  --shadow-sm:  var(--md-elevation-1);
+  --shadow-md:  var(--md-elevation-3);
+  --shadow-lg:  var(--md-elevation-5);
+
+  --radius-sm:  var(--md-shape-small);
+  --radius-md:  var(--md-shape-large);
+  --radius-lg:  var(--md-shape-extra-large);
+  --radius-xl:  var(--md-shape-full);
 }
 
 /* =============================================================
    TRANSIÇÃO GLOBAL DE TEMA
-   Garante que a troca de paleta seja sempre suave
    ============================================================= */
 .hero,
 .journey,
@@ -81,7 +161,7 @@ button {
 .modal,
 .form-input,
 .site-header {
-  transition-property: background, background-color, border-color, color, box-shadow;
+  transition-property: background, background-color, background-image, border-color, color, box-shadow;
   transition-duration: 0.4s;
   transition-timing-function: ease;
 }
@@ -97,76 +177,96 @@ button {
 }
 
 /* =============================================================
-   TYPOGRAPHY
+   TYPOGRAPHY · M3 Headline Large
+   Playfair Display como fonte expressiva de display — permitido
+   pelo M3 "Expressive" personality para apps consumer-facing
    ============================================================= */
 .section-title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 700;
-  color: var(--navy);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: var(--md-headline-large-line);
+  font-weight: 600;
+  color: var(--md-tertiary);
   text-align: center;
   margin-bottom: 56px;
-  line-height: 1.25;
 }
 
 /* =============================================================
-   BUTTONS
+   BUTTONS · M3 Filled Button
+   Label Large: Roboto 500, 14px, letter-spacing 0.1px
    ============================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border-radius: 50px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  gap: 8px;
+  padding: 10px 24px;
+  min-height: 40px;
+  border-radius: var(--md-shape-full);
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-label-large-size);
+  font-weight: var(--md-label-large-weight);
+  letter-spacing: var(--md-label-large-tracking);
+  line-height: var(--md-label-large-line);
   white-space: nowrap;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
+/* State layer — M3 usa overlay de cor para hover/pressed */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.btn:hover::before  { opacity: 0.08; }
+.btn:active::before { opacity: 0.12; }
+
 .btn--primary {
-  background-color: var(--teal);
-  color: var(--white);
-  box-shadow: 0 4px 20px rgba(43, 191, 179, 0.35);
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-elevation-0);
 }
 
 .btn--primary:hover {
-  background-color: var(--teal-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(43, 191, 179, 0.45);
+  box-shadow: var(--md-elevation-1);
 }
 
 .btn--primary:active {
-  transform: translateY(0);
+  box-shadow: var(--md-elevation-0);
 }
 
 .btn--cta {
   font-size: 1rem;
-  padding: 16px 32px;
+  padding: 12px 28px;
+  min-height: 48px;
 }
 
 .btn--full {
   width: 100%;
   justify-content: center;
-  font-size: 1.05rem;
-  padding: 18px;
+  font-size: 1rem;
+  padding: 14px 24px;
+  min-height: 48px;
 }
 
 .btn__icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: rgba(255, 255, 255, 0.25);
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 50%;
-  font-size: 1rem;
-  transition: background 0.2s ease;
-}
-
-.btn--primary:hover .btn__icon {
-  background: rgba(255, 255, 255, 0.35);
+  font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 /* =============================================================
@@ -175,7 +275,7 @@ button {
 .hero {
   position: relative;
   min-height: 100vh;
-  background-color: var(--cream);
+  background-color: var(--md-surface);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -192,32 +292,21 @@ button {
   z-index: 2;
 }
 
-/* Mandala decorativas */
 .hero__mandala {
   position: absolute;
   width: 500px;
   height: 500px;
   border-radius: 50%;
   opacity: 0.07;
-  background: radial-gradient(circle, transparent 30%, var(--navy) 30%, var(--navy) 31%, transparent 31%),
-              radial-gradient(circle, transparent 50%, var(--navy) 50%, var(--navy) 51%, transparent 51%),
-              radial-gradient(circle, transparent 70%, var(--navy) 70%, var(--navy) 71%, transparent 71%);
+  background: radial-gradient(circle, transparent 30%, var(--md-tertiary) 30%, var(--md-tertiary) 31%, transparent 31%),
+              radial-gradient(circle, transparent 50%, var(--md-tertiary) 50%, var(--md-tertiary) 51%, transparent 51%),
+              radial-gradient(circle, transparent 70%, var(--md-tertiary) 70%, var(--md-tertiary) 71%, transparent 71%);
   pointer-events: none;
 }
 
-.hero__mandala--left {
-  left: -180px;
-  bottom: -120px;
-}
+.hero__mandala--left  { left: -180px; bottom: -120px; }
+.hero__mandala--right { right: -100px; top: -80px; width: 420px; height: 420px; }
 
-.hero__mandala--right {
-  right: -100px;
-  top: -80px;
-  width: 420px;
-  height: 420px;
-}
-
-/* Hero content */
 .hero__content {
   display: flex;
   flex-direction: column;
@@ -225,33 +314,35 @@ button {
   gap: 24px;
 }
 
+/* Display Large adaptado — Playfair como expressivo */
 .hero__title {
   font-family: 'Playfair Display', serif;
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--md-tertiary);
 }
 
 .hero__title--accent {
-  color: var(--teal);
+  color: var(--md-primary);
 }
 
+/* Body Large */
 .hero__subtitle {
-  font-size: 1.1rem;
-  color: var(--text-light);
-  line-height: 1.7;
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-large-size);
+  line-height: var(--md-body-large-line);
+  color: var(--md-on-surface-variant);
 }
 
 .hero__highlight {
-  color: var(--teal-dark);
+  color: var(--md-primary);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: rgba(43, 191, 179, 0.4);
   text-underline-offset: 3px;
 }
 
-/* Hero image */
 .hero__image-wrap {
   position: relative;
   display: flex;
@@ -263,8 +354,8 @@ button {
   position: absolute;
   width: 90%;
   height: 90%;
-  background: linear-gradient(135deg, var(--teal-light) 0%, #d0f0ee 100%);
-  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--md-primary-container) 0%, #d0f0ee 100%);
+  border-radius: var(--md-shape-extra-large);
   transform: rotate(3deg);
 }
 
@@ -273,10 +364,10 @@ button {
   z-index: 1;
   width: 100%;
   max-width: 480px;
-  border-radius: var(--radius-xl);
+  border-radius: var(--md-shape-extra-large);
   object-fit: cover;
   aspect-ratio: 3/4;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--md-elevation-3);
   transition: transform 0.4s ease;
 }
 
@@ -288,57 +379,67 @@ button {
    JOURNEY SECTION
    ============================================================= */
 .journey {
-  background-color: var(--white);
+  background-color: var(--md-surface-container-lowest);
   padding: 96px 0 0;
 }
 
 .journey__cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 16px;
   margin-bottom: 0;
 }
 
-/* Journey card */
+/* M3 Outlined Card */
 .journey__card {
-  background: var(--cream);
-  border-radius: var(--radius-md);
-  padding: 28px 22px;
+  background-color: var(--md-surface);
+  background-image: linear-gradient(transparent, transparent);
+  border-radius: var(--md-shape-medium);
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  border: 1px solid transparent;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  gap: 12px;
+  border: 1px solid var(--md-outline-variant);
+  box-shadow: var(--md-elevation-0);
+  transition: box-shadow 0.3s ease, background-image 0.3s ease, border-color 0.3s ease;
   cursor: default;
 }
 
+/* Hover → Elevation level 1 + surface tint */
 .journey__card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(43, 191, 179, 0.3);
+  box-shadow: var(--md-elevation-1);
+  background-image: linear-gradient(var(--md-tint-2), var(--md-tint-2));
+  border-color: transparent;
 }
 
+/* M3 Filled Card → card em destaque */
 .journey__card--featured {
-  background: var(--teal-light);
-  border-color: rgba(43, 191, 179, 0.25);
+  background-color: var(--md-secondary-container);
+  background-image: none;
+  border-color: transparent;
+}
+
+.journey__card--featured:hover {
+  box-shadow: var(--md-elevation-1);
+  background-image: linear-gradient(var(--md-tint-2), var(--md-tint-2));
 }
 
 .journey__card-icon {
   width: 48px;
   height: 48px;
-  background: var(--teal);
-  border-radius: var(--radius-sm);
+  background: var(--md-primary);
+  border-radius: var(--md-shape-small);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
+  color: var(--md-on-primary);
   flex-shrink: 0;
-  transition: background 0.3s ease, transform 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .journey__card:hover .journey__card-icon {
-  background: var(--navy);
-  transform: scale(1.1) rotate(-5deg);
+  background: var(--md-tertiary);
+  box-shadow: var(--md-elevation-1);
 }
 
 .journey__card-icon svg {
@@ -346,33 +447,37 @@ button {
   height: 24px;
 }
 
+/* Title Medium */
 .journey__card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.3;
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-title-medium-size);
+  font-weight: var(--md-title-medium-weight);
+  line-height: var(--md-title-medium-line);
+  color: var(--md-on-surface);
 }
 
+/* Body Medium */
 .journey__card-text {
-  font-size: 0.875rem;
-  color: var(--text-light);
-  line-height: 1.65;
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-medium-size);
+  line-height: var(--md-body-medium-line);
+  color: var(--md-on-surface-variant);
 }
 
 .journey__card-text em {
-  font-size: 0.82rem;
-  color: #6A8090;
+  font-size: var(--md-body-small-size);
+  line-height: var(--md-body-small-line);
+  color: var(--md-on-surface-variant);
   display: block;
   margin-top: 6px;
+  font-style: normal;
 }
-
 
 /* =============================================================
    PAIN SECTION
    ============================================================= */
 .pain {
-  background-color: var(--cream);
+  background-color: var(--md-surface-container-low);
   padding: 96px 0;
   position: relative;
   overflow: hidden;
@@ -385,7 +490,6 @@ button {
   align-items: center;
 }
 
-/* Pain image */
 .pain__image-wrap {
   position: relative;
   display: flex;
@@ -397,17 +501,16 @@ button {
   position: absolute;
   width: 85%;
   height: 85%;
-  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--md-primary) 0%, #1A9B90 100%);
+  border-radius: var(--md-shape-extra-large);
   transform: rotate(-3deg);
 }
 
-/* Mandala overlay on pain bg */
 .pain__image-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-xl);
+  border-radius: var(--md-shape-extra-large);
   background-image:
     radial-gradient(circle at 50% 50%, transparent 28%, rgba(255,255,255,0.1) 28%, rgba(255,255,255,0.1) 30%, transparent 30%),
     radial-gradient(circle at 50% 50%, transparent 48%, rgba(255,255,255,0.08) 48%, rgba(255,255,255,0.08) 50%, transparent 50%),
@@ -419,10 +522,10 @@ button {
   z-index: 1;
   width: 100%;
   max-width: 460px;
-  border-radius: var(--radius-xl);
+  border-radius: var(--md-shape-extra-large);
   object-fit: cover;
   aspect-ratio: 3/4;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--md-elevation-3);
   transition: transform 0.4s ease;
 }
 
@@ -430,68 +533,76 @@ button {
   transform: scale(1.02);
 }
 
-/* Pain content */
 .pain__content {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
+/* Headline Small — Playfair como fonte expressiva */
 .pain__title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.4;
+  font-size: clamp(1.2rem, 2.2vw, var(--md-headline-small-size));
+  line-height: var(--md-headline-small-line);
+  font-weight: 600;
+  color: var(--md-on-surface);
 }
 
 .pain__list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
+/* Body Large */
 .pain__item {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 1rem;
-  color: var(--text);
-  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-large-size);
+  line-height: var(--md-body-large-line);
+  color: var(--md-on-surface);
+  font-weight: 400;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .pain__item::before {
   content: '';
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: var(--teal);
+  width: 8px;
+  height: 8px;
+  background: var(--md-primary);
   border-radius: 50%;
   flex-shrink: 0;
   transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .pain__item:hover {
-  color: var(--teal-dark);
+  color: var(--md-primary);
   transform: translateX(4px);
 }
 
 .pain__item:hover::before {
-  transform: scale(1.4);
-  background: var(--teal-dark);
+  transform: scale(1.5);
 }
 
 /* =============================================================
-   JOURNEY CTA FULL-WIDTH (overrides container padding)
+   JOURNEY CTA BANNER · M3 Inverse Surface
    ============================================================= */
 .journey__cta-section {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  background: var(--md-inverse-surface);
   padding: 56px 24px;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: 56px;
+}
+
+/* Botão no banner escuro usa inverse-primary */
+.journey__cta-section .btn--primary {
+  background-color: var(--md-inverse-primary);
+  color: var(--md-inverse-surface);
 }
 
 /* =============================================================
@@ -537,6 +648,6 @@ button {
 
   .btn--cta {
     font-size: 0.9rem;
-    padding: 14px 24px;
+    padding: 12px 20px;
   }
 }

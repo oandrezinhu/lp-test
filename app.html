@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App de Bem-estar | Pilates Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/tela-app/app-preview.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER FIXO (idêntico ao index.html)
+  ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="header__inner container">
+
+      <a class="header__brand" href="index.html" aria-label="Pilates Studio">
+        <div class="header__brand-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            <path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4z"/>
+            <path d="M12 6V2M12 22v-4M6 12H2M22 12h-4"/>
+          </svg>
+        </div>
+        <span>Pilates Studio</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Menu principal">
+        <a class="header__nav-link" href="index.html#jornada">Jornada</a>
+        <a class="header__nav-link" href="index.html#beneficios">Benefícios</a>
+        <a class="header__nav-link is-active" href="app.html">App</a>
+      </nav>
+
+      <div class="header__controls">
+
+        <div class="lang-switcher" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn lang-btn--active" data-lang="pt" aria-pressed="true">
+            <span class="lang-btn__flag" aria-hidden="true">🇧🇷</span>
+            <span class="lang-btn__code">PT</span>
+          </button>
+          <span class="lang-divider" aria-hidden="true"></span>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">
+            <span class="lang-btn__flag" aria-hidden="true">🇺🇸</span>
+            <span class="lang-btn__code">EN</span>
+          </button>
+        </div>
+
+        <div class="header__sep" aria-hidden="true"></div>
+
+        <nav class="theme-switcher" aria-label="Selecionar tema de cores">
+          <span class="theme-switcher__label">Tema</span>
+          <button class="theme-btn theme-btn--pink"   data-theme="pink"   aria-pressed="false">Rosa</button>
+          <button class="theme-btn theme-btn--yellow" data-theme="yellow" aria-pressed="false">Amarelo</button>
+          <button class="theme-btn theme-btn--purple" data-theme="purple" aria-pressed="false">Roxo</button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO — título + phone mockup centralizado
+  ============================================================ -->
+  <section class="app-page-hero">
+    <div class="container">
+      <div class="app-page-hero__inner">
+
+        <!-- Copy -->
+        <div class="app-page-hero__copy" data-animate="fade-up">
+          <span class="app-page-hero__eyebrow">Novo</span>
+          <h1 class="app-page-hero__title">
+            Seu app de<br>
+            <span class="hero__title--accent">bem-estar</span><br>
+            completo
+          </h1>
+          <p class="app-page-hero__desc">
+            Conecte seu treino de Pilates com hábitos saudáveis.
+            Controle calorias, macros, hidratação e evolução —
+            tudo em um só lugar.
+          </p>
+          <div class="app-page-hero__actions">
+            <a class="btn btn--primary btn--cta" href="index.html#hero">
+              <span>Agendar aula grátis</span>
+              <span class="btn__icon" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="app-page-hero__store-btn" href="#" onclick="return false;" aria-label="Em breve na App Store">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              <span>App Store</span>
+            </a>
+            <a class="app-page-hero__store-btn" href="#" onclick="return false;" aria-label="Em breve no Google Play">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.3.17.64.22.99.14l12.2-7.04-2.58-2.58-10.61 9.48zm-1.1-19.3a1.97 1.97 0 00-.08.58v18.01c0 .2.03.39.08.57l.08.08 10.09-10.09v-.24L2.16 4.38l-.08.08zm17.6 10.27l-2.56-1.48-2.88 2.88 2.88 2.88 2.57-1.49c.73-.42.73-1.38-.01-1.79zm-16.5 8.54l10.1-10.1-2.58-2.58L.59 20.67l2.59 2.6z"/></svg>
+              <span>Google Play</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Phone mockup — maior que na home -->
+        <div class="app-page-hero__phone" data-animate="fade-left">
+          <div class="phone-frame phone-frame--lg">
+            <div class="app-screen app-screen--lg">
+              <div class="appui-scaler appui-scaler--lg">
+
+                <!-- Status bar -->
+                <div class="appui-status">
+                  <span class="appui-status__time">9:41</span>
+                  <div class="appui-status__icons">
+                    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true"><rect x="0" y="4" width="3" height="8" rx="1"/><rect x="5" y="2.5" width="3" height="9.5" rx="1"/><rect x="10" y="0.5" width="3" height="11.5" rx="1"/><rect x="14.5" y="0" width="2.5" height="12" rx="1" opacity="0.3"/></svg>
+                    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 2.5C5.5 2.5 3.3 3.6 1.8 5.3L0 3.5C2 1.3 4.8 0 8 0s6 1.3 8 3.5L14.2 5.3C12.7 3.6 10.5 2.5 8 2.5z" opacity="0.4"/><path d="M8 5.5C6.4 5.5 5 6.2 4 7.2L2.5 5.7C3.9 4.4 5.9 3.5 8 3.5s4.1.9 5.5 2.2L12 7.2C11 6.2 9.6 5.5 8 5.5z" opacity="0.7"/><circle cx="8" cy="11" r="1.5"/></svg>
+                    <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2 2 0 000-4z" fill="currentColor" opacity="0.4"/></svg>
+                  </div>
+                </div>
+
+                <!-- Scrollable content -->
+                <div class="appui-content">
+
+                  <div class="appui-greeting">
+                    <div>
+                      <p class="appui-greeting__sub">Bom dia,</p>
+                      <h3 class="appui-greeting__name">Ana Costa</h3>
+                    </div>
+                    <div class="appui-avatar">AC</div>
+                  </div>
+
+                  <div class="appui-card">
+                    <div class="appui-calories__top">
+                      <span class="appui-card-label">CALORIAS HOJE</span>
+                      <span class="appui-badge">69%</span>
+                    </div>
+                    <div class="appui-calories__main">
+                      <span class="appui-calories__num">1.240</span>
+                      <span class="appui-calories__total">/ 1.800 kcal</span>
+                    </div>
+                    <div class="appui-progress-bar">
+                      <div class="appui-progress-fill" style="width:69%"></div>
+                    </div>
+                    <div class="appui-macros">
+                      <div class="appui-macro appui-macro--prot">
+                        <span class="appui-macro__label">Prot.</span>
+                        <span class="appui-macro__val">82g</span>
+                        <div class="appui-macro__bar"><div style="width:55%"></div></div>
+                      </div>
+                      <div class="appui-macro appui-macro--carb">
+                        <span class="appui-macro__label">Carb.</span>
+                        <span class="appui-macro__val">140g</span>
+                        <div class="appui-macro__bar"><div style="width:72%"></div></div>
+                      </div>
+                      <div class="appui-macro appui-macro--fat">
+                        <span class="appui-macro__label">Gord.</span>
+                        <span class="appui-macro__val">38g</span>
+                        <div class="appui-macro__bar"><div style="width:50%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="appui-section-header">
+                    <span class="appui-section-title">Refeições de hoje</span>
+                    <a class="appui-section-link" href="#" onclick="return false;">Ver todas</a>
+                  </div>
+
+                  <div class="appui-chips-row">
+                    <span class="appui-chip appui-chip--active">Todas</span>
+                    <span class="appui-chip">Café</span>
+                    <span class="appui-chip">Almoço</span>
+                    <span class="appui-chip">Jantar</span>
+                  </div>
+
+                  <div class="appui-meal">
+                    <div class="appui-meal__icon" style="background:#FFF3E0;">☕</div>
+                    <div class="appui-meal__info">
+                      <span class="appui-meal__name">Café da manhã</span>
+                      <span class="appui-meal__desc">Aveia, banana, whey</span>
+                    </div>
+                    <div class="appui-meal__meta">
+                      <span class="appui-meal__kcal">420 kcal</span>
+                      <span class="appui-meal__time">07:30</span>
+                    </div>
+                  </div>
+
+                  <div class="appui-meal">
+                    <div class="appui-meal__icon" style="background:#E8F5E9;">🥗</div>
+                    <div class="appui-meal__info">
+                      <span class="appui-meal__name">Almoço</span>
+                      <span class="appui-meal__desc">Frango, arroz, salada</span>
+                    </div>
+                    <div class="appui-meal__meta">
+                      <span class="appui-meal__kcal">580 kcal</span>
+                      <span class="appui-meal__time">12:15</span>
+                    </div>
+                  </div>
+
+                  <div class="appui-meal">
+                    <div class="appui-meal__icon" style="background:#FCE4EC;">⏰</div>
+                    <div class="appui-meal__info">
+                      <span class="appui-meal__name">Lanche da tarde</span>
+                      <span class="appui-meal__desc appui-meal__desc--empty">Não registrado</span>
+                    </div>
+                    <div class="appui-meal__meta">
+                      <button class="appui-add-btn">+ Adicionar</button>
+                    </div>
+                  </div>
+
+                  <div class="appui-hydration-card">
+                    <div class="appui-hydration__header">
+                      <span class="appui-hydration__icon">💧</span>
+                      <span class="appui-hydration__label">Hidratação</span>
+                      <span class="appui-hydration__value">1,5L / 2,5L</span>
+                    </div>
+                    <div class="appui-progress-bar appui-progress-bar--blue">
+                      <div class="appui-progress-fill appui-progress-fill--blue" style="width:60%"></div>
+                    </div>
+                    <div class="appui-hydration__controls">
+                      <div class="appui-glasses">
+                        <span class="appui-glass appui-glass--full"></span>
+                        <span class="appui-glass appui-glass--full"></span>
+                        <span class="appui-glass appui-glass--full"></span>
+                        <span class="appui-glass"></span>
+                        <span class="appui-glass"></span>
+                      </div>
+                      <button class="appui-water-btn">+250ml</button>
+                    </div>
+                  </div>
+
+                  <button class="appui-register-btn">+ Registrar refeição</button>
+
+                </div><!-- /appui-content -->
+
+                <div class="appui-bottom-nav">
+                  <div class="appui-nav-item appui-nav-item--active">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Início</span>
+                  </div>
+                  <div class="appui-nav-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Plano</span>
+                  </div>
+                  <div class="appui-nav-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    <span>Progresso</span>
+                  </div>
+                  <div class="appui-nav-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Perfil</span>
+                  </div>
+                </div>
+
+              </div><!-- /appui-scaler -->
+            </div><!-- /app-screen -->
+          </div><!-- /phone-frame -->
+        </div>
+
+      </div><!-- /app-page-hero__inner -->
+    </div><!-- /container -->
+  </section>
+
+  <!-- ============================================================
+       FEATURES — 4 cards M3 abaixo do hero
+  ============================================================ -->
+  <section class="app-features">
+    <div class="container">
+      <div class="app-features__grid">
+
+        <div class="app-feature-card" data-animate="fade-up" data-delay="0">
+          <div class="app-feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+            </svg>
+          </div>
+          <h3 class="app-feature-card__title">Calorias &amp; Macros</h3>
+          <p class="app-feature-card__text">Proteínas, carboidratos e gorduras controlados com precisão. Defina sua meta diária e acompanhe em tempo real.</p>
+        </div>
+
+        <div class="app-feature-card" data-animate="fade-up" data-delay="100">
+          <div class="app-feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <h3 class="app-feature-card__title">Hidratação Inteligente</h3>
+          <p class="app-feature-card__text">Lembretes personalizados e rastreamento visual do consumo de água ao longo do dia.</p>
+        </div>
+
+        <div class="app-feature-card" data-animate="fade-up" data-delay="200">
+          <div class="app-feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="app-feature-card__title">Plano Alimentar</h3>
+          <p class="app-feature-card__text">Refeições organizadas por horário e personalizadas para seus objetivos de treino e saúde.</p>
+        </div>
+
+        <div class="app-feature-card" data-animate="fade-up" data-delay="300">
+          <div class="app-feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <h3 class="app-feature-card__title">Progresso Visual</h3>
+          <p class="app-feature-card__text">Gráficos e relatórios semanais para você visualizar sua evolução e manter o foco nos resultados.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA FINAL
+  ============================================================ -->
+  <div class="app-page-cta">
+    <p class="app-page-cta__text">Comece sua transformação com o Pilates e o App juntos</p>
+    <a class="btn btn--primary btn--cta" href="index.html#hero">
+      <span>Agendar aula experimental grátis</span>
+      <span class="btn__icon" aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/themes.js"></script>
+</body>
+</html>

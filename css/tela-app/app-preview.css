@@ -1,0 +1,1034 @@
+/* =============================================================
+   APP-PREVIEW.CSS
+   Seção de showcase do app + nav do header
+   Usa tokens M3 do styles.css
+   ============================================================= */
+
+/* =============================================================
+   HEADER NAV · M3 Navigation Item style
+   ============================================================= */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.header__nav-link {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-label-large-size);
+  font-weight: var(--md-label-large-weight);
+  letter-spacing: var(--md-label-large-tracking);
+  color: var(--md-on-surface-variant);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: var(--md-shape-full);
+  transition: background 0.2s ease, color 0.2s ease;
+  position: relative;
+}
+
+.header__nav-link:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--md-on-surface);
+}
+
+.header__nav-link.is-active {
+  color: var(--md-primary);
+  background: var(--md-primary-container);
+}
+
+@media (max-width: 840px) {
+  .header__nav { display: none; }
+}
+
+/* =============================================================
+   APP PREVIEW SECTION
+   ============================================================= */
+.app-preview {
+  background: var(--md-surface-container-low);
+  padding: 96px 0 112px;
+  overflow: hidden;
+}
+
+/* 2-column grid: features | phone */
+.app-preview__grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+
+/* ----- Features column ----- */
+.app-preview__features {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Body Large */
+.app-preview__desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-large-size);
+  line-height: 1.7;
+  color: var(--md-on-surface-variant);
+  max-width: 480px;
+}
+
+.app-preview__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* M3 List Item with leading icon in secondary-container */
+.app-preview__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.app-preview__item-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: var(--md-shape-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.app-preview__item-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.app-preview__item:hover .app-preview__item-icon {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.app-preview__item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+/* Title Small */
+.app-preview__item-text strong {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-title-small-size);
+  font-weight: var(--md-title-small-weight);
+  line-height: var(--md-title-small-line);
+  color: var(--md-on-surface);
+}
+
+/* Body Medium */
+.app-preview__item-text p {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-medium-size);
+  line-height: var(--md-body-medium-line);
+  color: var(--md-on-surface-variant);
+}
+
+/* ----- Phone wrapper ----- */
+.app-preview__phone-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Reserve exact space the phone will occupy after scaling */
+  width: 296px;
+  height: 616px;
+  flex-shrink: 0;
+}
+
+/* =============================================================
+   PHONE FRAME · dark shell
+   ============================================================= */
+.phone-frame {
+  width: 296px;
+  height: 616px;
+  background: linear-gradient(160deg, #2A2A42 0%, #16162A 100%);
+  border-radius: 48px;
+  padding: 12px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 32px 80px rgba(0,0,0,0.45),
+    0 12px 32px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Side button affordances */
+.phone-frame::before,
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  background: #222236;
+  border-radius: 3px;
+}
+.phone-frame::before {
+  left: -4px;
+  top: 110px;
+  width: 4px;
+  height: 60px;
+  box-shadow: 0 72px 0 #222236;
+}
+.phone-frame::after {
+  right: -4px;
+  top: 150px;
+  width: 4px;
+  height: 80px;
+}
+
+/* =============================================================
+   APP SCREEN · inner display
+   ============================================================= */
+.app-screen {
+  width: 272px;
+  height: 592px;
+  background: var(--md-primary-container);
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* =============================================================
+   APPUI SCALER
+   Design at 375px width → scaled to 272px (factor 0.725)
+   Height: 592 / 0.725 = 816px (full app screen)
+   ============================================================= */
+.appui-scaler {
+  width: 375px;
+  height: 816px;
+  transform: scale(0.725);
+  transform-origin: top left;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-primary-container);
+}
+
+/* ── Status bar ─────────────────────────────────────────────── */
+.appui-status {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  background: var(--md-primary-container);
+  flex-shrink: 0;
+}
+
+.appui-status__time {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  letter-spacing: -0.2px;
+}
+
+.appui-status__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--md-on-surface);
+}
+
+/* ── Scrollable content ─────────────────────────────────────── */
+.appui-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.appui-content::-webkit-scrollbar { display: none; }
+
+/* ── Greeting ───────────────────────────────────────────────── */
+.appui-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 2px;
+}
+
+.appui-greeting__sub {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: var(--md-on-surface-variant);
+  line-height: 1.4;
+}
+
+.appui-greeting__name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  line-height: 1.2;
+}
+
+/* M3 Avatar chip */
+.appui-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.appui-card {
+  background: var(--md-surface-container-lowest);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* ── Calories card ──────────────────────────────────────────── */
+.appui-calories__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.appui-card-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+}
+
+/* M3 Assist chip */
+.appui-badge {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--md-shape-full);
+}
+
+.appui-calories__main {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.appui-calories__num {
+  font-family: 'Roboto', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  letter-spacing: -0.5px;
+}
+
+.appui-calories__total {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: var(--md-on-surface-variant);
+}
+
+/* ── Progress bars ──────────────────────────────────────────── */
+.appui-progress-bar {
+  height: 8px;
+  background: var(--md-outline-variant);
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.appui-progress-fill {
+  height: 100%;
+  background: var(--md-primary);
+  border-radius: var(--md-shape-full);
+  transition: width 0.6s ease;
+}
+
+.appui-progress-bar--blue {
+  background: rgba(33, 150, 243, 0.15);
+  margin-bottom: 12px;
+}
+
+.appui-progress-fill--blue {
+  background: #2196F3;
+}
+
+/* ── Macros row ─────────────────────────────────────────────── */
+.appui-macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.appui-macro {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-small);
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.appui-macro__label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+}
+
+.appui-macro__val {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.appui-macro__bar {
+  height: 4px;
+  background: var(--md-outline-variant);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.appui-macro__bar > div {
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* Macro accent colors (semantic — fixed, não adaptam ao tema) */
+.appui-macro--prot .appui-macro__bar > div { background: #5C6BC0; }
+.appui-macro--carb .appui-macro__bar > div { background: #43A047; }
+.appui-macro--fat  .appui-macro__bar > div { background: #FB8C00; }
+
+/* ── Section header ─────────────────────────────────────────── */
+.appui-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.appui-section-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.appui-section-link {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--md-primary);
+  text-decoration: none;
+}
+
+/* ── Filter chips · M3 Filter Chip ─────────────────────────── */
+.appui-chips-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.appui-chips-row::-webkit-scrollbar { display: none; }
+
+.appui-chip {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  padding: 6px 16px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid var(--md-outline-variant);
+  color: var(--md-on-surface-variant);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.appui-chip--active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-color: transparent;
+}
+
+/* ── Meal items ─────────────────────────────────────────────── */
+.appui-meal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--md-surface-container-lowest);
+  border-radius: var(--md-shape-medium);
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.appui-meal__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--md-shape-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.appui-meal__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.appui-meal__name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appui-meal__desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appui-meal__desc--empty {
+  color: var(--md-outline);
+  font-style: italic;
+}
+
+.appui-meal__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.appui-meal__kcal {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.appui-meal__time {
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  color: var(--md-on-surface-variant);
+}
+
+/* M3 Outlined button (compact) */
+.appui-add-btn {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  color: var(--md-primary);
+  background: var(--md-primary-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── Hydration card ─────────────────────────────────────────── */
+.appui-hydration-card {
+  background: #E3F2FD;
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+
+.appui-hydration__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.appui-hydration__icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.appui-hydration__label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1565C0;
+  flex: 1;
+}
+
+.appui-hydration__value {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1976D2;
+}
+
+.appui-hydration__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.appui-glasses {
+  display: flex;
+  gap: 8px;
+}
+
+.appui-glass {
+  width: 28px;
+  height: 28px;
+  background: rgba(33, 150, 243, 0.15);
+  border-radius: 6px;
+  border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.appui-glass--full {
+  background: #2196F3;
+  border-color: #1976D2;
+}
+
+.appui-water-btn {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1565C0;
+  background: rgba(33, 150, 243, 0.18);
+  border: none;
+  border-radius: var(--md-shape-full);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* ── Register refeição CTA ──────────────────────────────────── */
+.appui-register-btn {
+  width: 100%;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border: none;
+  border-radius: var(--md-shape-full);
+  padding: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* ── Bottom navigation · M3 Navigation Bar ─────────────────── */
+.appui-bottom-nav {
+  height: 82px;
+  background: var(--md-surface-container-lowest);
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--md-outline-variant);
+  padding-bottom: 16px; /* safe area */
+  flex-shrink: 0;
+}
+
+.appui-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 8px;
+  cursor: pointer;
+  color: var(--md-on-surface-variant);
+}
+
+.appui-nav-item span {
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Active nav item with M3 indicator pill */
+.appui-nav-item--active {
+  color: var(--md-primary);
+  position: relative;
+}
+
+.appui-nav-item--active::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 32px;
+  background: var(--md-primary-container);
+  border-radius: var(--md-shape-full);
+  z-index: 0;
+}
+
+.appui-nav-item--active svg,
+.appui-nav-item--active span {
+  position: relative;
+  z-index: 1;
+}
+
+/* =============================================================
+   APP.HTML — PÁGINA DEDICADA
+   ============================================================= */
+
+/* ── Hero da página do app ──────────────────────────────────── */
+.app-page-hero {
+  min-height: calc(100vh - 64px);
+  background: var(--md-surface);
+  display: flex;
+  align-items: center;
+  padding: 80px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-page-hero::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  opacity: 0.05;
+  background: radial-gradient(circle, transparent 30%, var(--md-primary) 30%, var(--md-primary) 31%, transparent 31%),
+              radial-gradient(circle, transparent 50%, var(--md-primary) 50%, var(--md-primary) 51%, transparent 51%),
+              radial-gradient(circle, transparent 70%, var(--md-primary) 70%, var(--md-primary) 71%, transparent 71%);
+  right: -150px;
+  top: -100px;
+  pointer-events: none;
+}
+
+.app-page-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 80px;
+}
+
+.app-page-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-page-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-label-large-size);
+  font-weight: var(--md-label-large-weight);
+  letter-spacing: 0.5px;
+  padding: 6px 16px;
+  border-radius: var(--md-shape-full);
+  width: fit-content;
+}
+
+.app-page-hero__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--md-tertiary);
+}
+
+.app-page-hero__desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-large-size);
+  line-height: 1.7;
+  color: var(--md-on-surface-variant);
+  max-width: 480px;
+}
+
+.app-page-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* M3 Outlined Button — store links */
+.app-page-hero__store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  min-height: 40px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid var(--md-outline-variant);
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-label-large-size);
+  font-weight: var(--md-label-large-weight);
+  letter-spacing: var(--md-label-large-tracking);
+  color: var(--md-on-surface);
+  text-decoration: none;
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.app-page-hero__store-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.app-page-hero__store-btn:hover {
+  background: var(--md-surface-container);
+  border-color: var(--md-outline);
+}
+
+/* ── Phone wrapper ──────────────────────────────────────────── */
+.app-page-hero__phone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Phone grande para a tela dedicada */
+.phone-frame--lg {
+  width: 360px;
+  height: 740px;
+  padding: 14px;
+  border-radius: 52px;
+}
+
+.app-screen--lg {
+  width: 332px;
+  height: 712px;
+  border-radius: 40px;
+}
+
+/* Scaler: 332/375 = 0.885 | 712/0.885 ≈ 804px */
+.appui-scaler--lg {
+  width: 375px;
+  height: 804px;
+  transform: scale(0.885);
+}
+
+/* ── Feature cards — grid abaixo do hero ───────────────────── */
+.app-features {
+  background: var(--md-surface-container-lowest);
+  padding: 80px 0 96px;
+}
+
+.app-features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* M3 Outlined Card */
+.app-feature-card {
+  background: var(--md-surface);
+  background-image: linear-gradient(transparent, transparent);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-medium);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow 0.3s ease, background-image 0.3s ease, border-color 0.3s ease;
+}
+
+.app-feature-card:hover {
+  box-shadow: var(--md-elevation-1);
+  background-image: linear-gradient(var(--md-tint-2), var(--md-tint-2));
+  border-color: transparent;
+}
+
+.app-feature-card__icon {
+  width: 52px;
+  height: 52px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-feature-card:hover .app-feature-card__icon {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.app-feature-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Title Medium */
+.app-feature-card__title {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-title-medium-size);
+  font-weight: var(--md-title-medium-weight);
+  line-height: var(--md-title-medium-line);
+  color: var(--md-on-surface);
+}
+
+/* Body Medium */
+.app-feature-card__text {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-body-medium-size);
+  line-height: var(--md-body-medium-line);
+  color: var(--md-on-surface-variant);
+}
+
+/* ── CTA final — M3 Inverse Surface ────────────────────────── */
+.app-page-cta {
+  background: var(--md-inverse-surface);
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.app-page-cta__text {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-headline-small-size);
+  line-height: var(--md-headline-small-line);
+  font-weight: 400;
+  color: var(--md-inverse-on-surface);
+}
+
+.app-page-cta .btn--primary {
+  background-color: var(--md-inverse-primary);
+  color: var(--md-inverse-surface);
+}
+
+/* =============================================================
+   RESPONSIVE
+   ============================================================= */
+@media (max-width: 1100px) {
+  .app-page-hero__inner {
+    gap: 48px;
+  }
+
+  .app-features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .app-preview__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .app-preview__features {
+    align-items: center;
+    order: 2;
+  }
+
+  .app-preview__desc {
+    max-width: 100%;
+  }
+
+  .app-preview__item {
+    text-align: left;
+  }
+
+  .app-preview__phone-wrap {
+    order: 1;
+  }
+
+  .app-page-hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 56px;
+    justify-items: center;
+  }
+
+  .app-page-hero__copy {
+    align-items: center;
+    order: 2;
+  }
+
+  .app-page-hero__desc {
+    max-width: 100%;
+  }
+
+  .app-page-hero__phone {
+    order: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-features__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .phone-frame--lg {
+    width: 300px;
+    height: 614px;
+  }
+
+  .app-screen--lg {
+    width: 272px;
+    height: 586px;
+  }
+
+  .appui-scaler--lg {
+    width: 375px;
+    height: 804px;
+    transform: scale(0.725);
+  }
+}
+
+@media (max-width: 360px) {
+  .phone-frame {
+    transform: scale(0.88);
+    transform-origin: top center;
+  }
+}

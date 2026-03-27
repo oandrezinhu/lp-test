@@ -22,15 +22,16 @@
   display: none;
 }
 
-/* ----- Modal box ----- */
+/* ----- Modal box · M3 Elevation Level 3 + surface tint ----- */
 .modal {
-  background: var(--white);
-  border-radius: var(--radius-lg);
+  background-color: var(--md-surface);
+  background-image: linear-gradient(var(--md-tint-3), var(--md-tint-3));
+  border-radius: var(--md-shape-extra-large);
   padding: 40px 36px;
   width: 100%;
   max-width: 480px;
   position: relative;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--md-elevation-3);
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -60,8 +61,8 @@
 }
 
 .modal__close:hover {
-  background: #f0e8e8;
-  color: #c0392b;
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
   transform: rotate(90deg);
 }
 
@@ -126,7 +127,7 @@
 }
 
 .form-required {
-  color: #e74c3c;
+  color: var(--md-error);
   margin-left: 2px;
 }
 
@@ -152,21 +153,23 @@
 }
 
 .form-input:focus {
-  border-color: var(--teal);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(43, 191, 179, 0.15);
+  border-color: var(--md-primary);
+  background: var(--md-surface-container-lowest);
+  box-shadow: 0 0 0 3px rgba(43, 191, 179, 0.2);
 }
 
-/* Error state */
+/* Error state · M3 error role */
 .form-input.is-invalid {
-  border-color: #e74c3c;
-  background: #fff8f7;
-  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+  border-color: var(--md-error);
+  background: var(--md-error-container);
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
 }
 
 .form-error {
-  font-size: 0.8rem;
-  color: #e74c3c;
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--md-label-small-size);
+  line-height: var(--md-label-small-line);
+  color: var(--md-error);
   font-weight: 500;
   min-height: 16px;
   display: block;
@@ -206,13 +209,14 @@
 .success__icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  background-color: var(--md-primary);
+  background-image: linear-gradient(var(--md-tint-3), var(--md-tint-3));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
-  box-shadow: 0 8px 32px rgba(43, 191, 179, 0.4);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-elevation-3);
 }
 
 .success__icon svg {
